@@ -9,6 +9,6 @@ import java.util.List;
 @Repository
 public interface StopRepository extends JpaRepository<Stop, Long> {
     // Additional query methods can be defined here if needed
-    List<Stop> findByTripId(Long tripId);
+   // List<Stop> findByTripId(Long tripId);
 
 }

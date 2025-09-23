@@ -9,7 +9,8 @@ import java.util.List;
 
 @Repository
 public interface DriverRepository extends JpaRepository<Driver, Long> {
+    List<Driver> findByStatus(DriverStatus driverStatus);
     // Additional query methods can be defined here if needed
-    List<Driver> findByStatus(DriverStatus status);
+   // List<Driver> findByStatus(DriverStatus status);
 
 }

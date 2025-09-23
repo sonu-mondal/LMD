@@ -1,5 +1,6 @@
 package com.lmd.project.Entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.lmd.project.Enums.StopType;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -18,7 +19,7 @@ public class Stop {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long stopId;
 
     private String address;
     private String items;
@@ -28,6 +29,7 @@ public class Stop {
 
     @ManyToOne
     @JoinColumn(name = "trip_id")
+    @JsonIgnore
     private Trip trip;
 
 }

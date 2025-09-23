@@ -25,71 +25,53 @@ public class TripServiceImpl {//implements TripService{
     @Autowired
     private TaskServiceImpl  taskService;
 
-   /* @Async
-    public Trip createTrip(Trip trip) {
-        trip.setStatus(TripStatus.PENDING);
-        Trip saved = tripRepository.save(trip);
 
-        // assign driver
-        List<Driver> available = driverService.findAvailableDrivers();
-        if (available.isEmpty()) {
-            throw new NoAvailableDriverException(saved.getId());
-        }
-        Driver driver = available.get(0);
-        driver.setStatus(com.example.delivery.entity.DriverStatus.BUSY);
-        driverService.updateDriver(driver.getId(), driver);
-
-        // link driver and persist
-        saved.setDriver(driver);
-        tripRepository.save(saved);
-
-        // generate tasks
-        taskService.generateTasks(saved, driver);
-        return saved;
-    }*/
-
-    public Trip getTrip(Long id) throws TripNotFoundException {
-        return tripRepository.findById(id)
-                .orElseThrow(() -> new TripNotFoundException("Trip", id));
+    public Trip getTrip(Long tripId) throws TripNotFoundException {
+        return tripRepository.findById(tripId)
+                .orElseThrow(() -> new TripNotFoundException("Trip Not found: ", tripId));
     }
 
-   /* public Page<Trip> listTrips(Pageable pageable) {
-        return tripRepository.findAll(pageable);
-    }*/
-
     @Transactional
-    public Trip updateTrip(Long id, Trip updated) throws TripNotFoundException {
-        Trip existing = getTrip(id);
+    public Trip updateTrip(Long tripId, Trip updated) throws TripNotFoundException {
+        Trip existing = getTrip(tripId);
         existing.setTimeSlot(updated.getTimeSlot());
         existing.setPickupAddress(updated.getPickupAddress());
         // optionally reassign driver or regenerate stops/tasks here
         return existing;
     }
 
-    public Trip createTrip(Trip trip) throws InvalidTripDataException, DriverNotFoundException {
-        if (trip.getTimeSlot() == null || trip.getPickupAddress() == null) {
-            throw new InvalidTripDataException("Trip must have a time slot and pickup address");
-        }
-        trip.setTripStatus(TripStatus.PENDING);
-        Trip saved = tripRepository.save(trip);
-
-        // assign driver
-        List<Driver> available = driverService.findAvailableDrivers();
-        if (available.isEmpty()) {
-            throw new InvalidTripDataException("No available drivers for this trip");
-        }
-        Driver driver = available.get(0);
-        driver.setStatus(DriverStatus.BUSY);
-        driverService.updateDriver(driver.getId(), driver);
-
-        // link driver and persist
-        saved.setDriver(driver);
-        tripRepository.save(saved);
-
-        // generate tasks
-        taskService.generateTasks(saved, driver);
-        return saved;
+    public List<Trip> listTrips() {
+        return tripRepository.findAll();
     }
+
+  //method just to create a trip
+    public Trip createTrip(Trip trip) throws DriverNotFoundException, InvalidTripDataException {
+        // Validate trip data
+        if (trip.getTimeSlot() == null || trip.getPickupAddress() == null) {
+            throw new InvalidTripDataException("Invalid trip data: Time slot and pickup address are required.");
+        }
+
+        // Assign an available driver
+        List<Driver> availableDrivers = driverService.getAvailableDrivers();
+        if (availableDrivers.isEmpty()) {
+            throw new InvalidTripDataException("No available drivers to assign to the trip.");
+        }
+        Driver assignedDriver = availableDrivers.get(0); // Simple assignment logic; could be improved
+        assignedDriver.setStatus(DriverStatus.BUSY);
+        trip.setDriver(assignedDriver);
+
+        // Set initial trip status
+        trip.setTripStatus(TripStatus.IN_PROGRESS);
+
+        // Save the trip
+        Trip savedTrip = tripRepository.save(trip);
+
+        // Generate tasks for the trip
+        taskService.generateTasks(savedTrip, assignedDriver);
+
+        return savedTrip;
+    }
+
 
    /* public void deleteTrip(Long id) throws TripNotFoundException {
         Trip existing = getTrip(id);

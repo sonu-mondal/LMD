@@ -20,7 +20,7 @@ import java.util.List;
 @Setter
 public class TripDTO {
 
-    private Long id;
+    private Long tripId;
 
     @NotBlank
     private String timeSlot;

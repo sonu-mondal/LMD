@@ -22,9 +22,9 @@ public class VehicleServiceImpl {
         return vehicleRepository.save(vehicle);
     }
 
-    public Vehicle getVehicle(Long id) throws VehicleNotFoundException {
-        return vehicleRepository.findById(id)
-                .orElseThrow(() -> new VehicleNotFoundException("Vehicle", id));
+    public Vehicle getVehicle(Long vehicleId) throws VehicleNotFoundException {
+        return vehicleRepository.findById(vehicleId)
+                .orElseThrow(() -> new VehicleNotFoundException("Vehicle", vehicleId));
     }
 
     public List<Vehicle> listVehicles() {
@@ -32,8 +32,8 @@ public class VehicleServiceImpl {
     }
 
     @Transactional
-    public Vehicle updateVehicle(Long id, Vehicle updated) throws VehicleNotFoundException {
-        Vehicle existing = getVehicle(id);
+    public Vehicle updateVehicle(Long vehicleId, Vehicle updated) throws VehicleNotFoundException {
+        Vehicle existing = getVehicle(vehicleId);
         existing.setType(updated.getType());
         existing.setCapacity(updated.getCapacity());
         existing.setStatus(updated.getStatus());
@@ -45,8 +45,8 @@ public class VehicleServiceImpl {
         vehicleRepository.delete(existing);
     }
 
-    public List<Vehicle> findActiveVehicles() {
+   /* public List<Vehicle> findActiveVehicles() {
         return vehicleRepository.findByStatus(VehicleStatus.ACTIVE);
-    }
+    }*/
 
 }

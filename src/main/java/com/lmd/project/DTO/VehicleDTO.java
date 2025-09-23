@@ -17,7 +17,7 @@ import lombok.*;
 @Builder
 public class VehicleDTO {
 
-    private Long id;
+    private Long vehicleId;
 
     @NotNull
     private VehicleType type;

@@ -10,6 +10,6 @@ import java.util.List;
 public interface TripRepository extends JpaRepository<Trip, Long> {
     // Additional query methods can be defined here if needed
     //find all trips assigned to a particular driver
-    List<Trip> findByDriverId(Long driverId);
+  //  List<Trip> findByDriverId(Long driverId);
 
 }

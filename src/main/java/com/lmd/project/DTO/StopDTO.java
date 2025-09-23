@@ -20,7 +20,7 @@ import java.util.List;
 @Builder
 public class StopDTO {
 
-    private Long id;
+    private Long stopId;
 
     @NotBlank
     private String address;

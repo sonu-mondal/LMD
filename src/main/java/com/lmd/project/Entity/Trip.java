@@ -1,5 +1,6 @@
 package com.lmd.project.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.lmd.project.Enums.TaskStatus;
 import com.lmd.project.Enums.TripStatus;
 import jakarta.persistence.*;
@@ -22,12 +23,13 @@ public class Trip {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long tripId;
 
     private String timeSlot;
     private String pickupAddress;
 
     @ManyToOne
+    @JsonBackReference
     @JoinColumn(name = "driver_id")
     private Driver driver;
 

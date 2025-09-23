@@ -38,16 +38,44 @@ public class TaskServiceImpl {
         return taskRepository.saveAll(tasks);
     }
 
-    public List<Task> getTasksForDriver(Long driverId) {
+  /* public List<Task> getTasksForDriver(Long driverId) {
         return taskRepository.findByDriverId(driverId);
+    }*/
+
+    public List<Task> listTasks() {
+        return taskRepository.findAll();
+    }
+    public Task getTask(Long taskId) throws TaskNotFoundException {
+        return taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException("Task", taskId));
     }
 
     @Transactional
-    public Task updateTaskStatus(Long id, TaskStatus status) throws TaskNotFoundException {
-        Task existing = taskRepository.findById(id)
-                .orElseThrow(() -> new TaskNotFoundException("Task", id));
+    public Task updateTaskStatus(Long taskId, TaskStatus status) throws TaskNotFoundException {
+        Task existing = taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException("Task", taskId));
         existing.setStatus(status);
         return existing;
+    }
+
+    //delete task by ID
+    @Transactional
+    public void deleteTask(Long taskId) throws TaskNotFoundException {
+        Task existing = taskRepository.findById(taskId)
+                .orElseThrow(() -> new TaskNotFoundException("Task", taskId));
+        taskRepository.delete(existing);
+    }
+
+    //assign task to a driver
+    @Transactional
+    public Task assignTaskToDriver(Long taskId, Driver driver) throws TaskNotFoundException {
+        Task task = getTask(taskId);
+        if (task.getStatus() != TaskStatus.PENDING) {
+            throw new IllegalStateException("Task is not available for assignment");
+        }
+        task.setDriver(driver);
+        task.setStatus(TaskStatus.IN_PROGRESS);
+        return taskRepository.save(task);
     }
 
 }

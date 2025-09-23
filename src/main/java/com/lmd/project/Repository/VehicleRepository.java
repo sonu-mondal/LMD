@@ -10,6 +10,6 @@ import java.util.List;
 @Repository
 public interface VehicleRepository extends JpaRepository<Vehicle, Long> {
     // Additional query methods can be defined here if needed
-    List<Vehicle> findByStatus(VehicleStatus status);
+   // List<Vehicle> findByStatus(VehicleStatus status);
 
 }

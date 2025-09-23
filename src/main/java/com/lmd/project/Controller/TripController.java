@@ -12,6 +12,8 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @Validated
 @RequestMapping("/trips")
@@ -20,17 +22,29 @@ public class TripController {
     @Autowired
     private TripServiceImpl tripService;
 
-    @PostMapping
+   @PostMapping
     public ResponseEntity<Trip> createTrip(@RequestBody Trip trip) throws DriverNotFoundException, InvalidTripDataException {
         Trip created = tripService.createTrip(trip);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Trip> getTrip(@PathVariable Long id) throws TripNotFoundException {
-        Trip trip = tripService.getTrip(id);
+    @GetMapping("/{tripId}")
+    public ResponseEntity<Trip> getTrip(@PathVariable Long tripId) throws TripNotFoundException {
+        Trip trip = tripService.getTrip(tripId);
         return ResponseEntity.ok(trip);
     }
+    // get all the trips
+    @GetMapping
+    public ResponseEntity<List<Trip>> listTrips() {
+        List<Trip> trips = tripService.listTrips();
+        return ResponseEntity.ok(trips);
+    }
+
+
+
+
+
+
 
    /* @GetMapping
     public ResponseEntity<Page<Trip>> listTrips(Pageable pageable) {
@@ -38,11 +52,11 @@ public class TripController {
         return ResponseEntity.ok(page);
     }*/
 
-    @PutMapping("/{id}")
+    @PutMapping("/{tripId}")
     public ResponseEntity<Trip> updateTrip(
-            @PathVariable Long id,
+            @PathVariable Long tripId,
             @RequestBody Trip trip) throws TripNotFoundException {
-        Trip updated = tripService.updateTrip(id, trip);
+        Trip updated = tripService.updateTrip(tripId, trip);
         return ResponseEntity.ok(updated);
     }
 
