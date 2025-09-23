@@ -1,5 +1,6 @@
 package com.lmd.project.Controller;
 
+import com.lmd.project.Exceptions.VehicleNotFoundException;
 import com.lmd.project.Service.DriverServiceImpl;
 import com.lmd.project.Entity.Driver;
 import com.lmd.project.Exceptions.DriverNotFoundException;
@@ -24,9 +25,9 @@ public class DriverController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Driver> getDriver(@PathVariable Long id) throws DriverNotFoundException {
-        Driver driver = driverService.getDriver(id);
+    @GetMapping("/{driverId}")
+    public ResponseEntity<Driver> getDriver(@PathVariable Long driverId) throws DriverNotFoundException {
+        Driver driver = driverService.getDriver(driverId);
         return ResponseEntity.ok(driver);
     }
 
@@ -36,24 +37,38 @@ public class DriverController {
         return ResponseEntity.ok(drivers);
     }
 
-    @PutMapping("/{id}")
+    // Method to fetch only the available drivers
+    @GetMapping("/available")
+    public ResponseEntity<List<Driver>> getAvailableDrivers() {
+        List<Driver> availableDrivers = driverService.getAvailableDrivers();
+        return ResponseEntity.ok(availableDrivers);
+    }
+    @PostMapping("/{driverId}/assign-vehicle/{vehicleId}")
+    public ResponseEntity<Driver> assignVehicleToDriver(
+            @PathVariable Long driverId,
+            @PathVariable Long vehicleId) throws DriverNotFoundException, VehicleNotFoundException {
+        Driver updatedDriver = driverService.assignVehicleToDriver(driverId, vehicleId);
+        return ResponseEntity.ok(updatedDriver);
+    }
+
+    @PutMapping("/{driverId}")
     public ResponseEntity<Driver> updateDriver(
-            @PathVariable Long id,
+            @PathVariable Long driverId,
             @RequestBody Driver driver) throws DriverNotFoundException {
-        Driver updated = driverService.updateDriver(id, driver);
+        Driver updated = driverService.updateDriver(driverId, driver);
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteDriver(@PathVariable Long id) throws DriverNotFoundException {
-        driverService.deleteDriver(id);
+    @DeleteMapping("/{driverId}")
+    public ResponseEntity<Void> deleteDriver(@PathVariable Long driverId) throws DriverNotFoundException {
+        driverService.deleteDriver(driverId);
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/available")
+  /*  @GetMapping("/available")
     public ResponseEntity<List<Driver>> findAvailableDrivers() {
         List<Driver> available = driverService.findAvailableDrivers();
         return ResponseEntity.ok(available);
-    }
+    }*/
 
 }

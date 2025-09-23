@@ -20,7 +20,7 @@ import lombok.*;
 @Builder
 public class TaskDTO {
 
-    private Long id;
+    private Long taskId;
 
     @NotBlank
     private String description;

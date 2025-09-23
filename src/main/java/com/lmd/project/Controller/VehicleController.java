@@ -25,9 +25,9 @@ public class VehicleController {
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
-    @GetMapping("/{id}")
-    public ResponseEntity<Vehicle> getVehicle(@PathVariable Long id) throws VehicleNotFoundException {
-        Vehicle vehicle = vehicleService.getVehicle(id);
+    @GetMapping("/{vehicleId}")
+    public ResponseEntity<Vehicle> getVehicle(@PathVariable Long vehicleId) throws VehicleNotFoundException {
+        Vehicle vehicle = vehicleService.getVehicle(vehicleId);
         return ResponseEntity.ok(vehicle);
     }
 
@@ -37,24 +37,24 @@ public class VehicleController {
         return ResponseEntity.ok(list);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("/{vehicleId}")
     public ResponseEntity<Vehicle> updateVehicle(
-            @PathVariable Long id,
+            @PathVariable Long vehicleId,
             @RequestBody Vehicle vehicle) throws VehicleNotFoundException {
-        Vehicle updated = vehicleService.updateVehicle(id, vehicle);
+        Vehicle updated = vehicleService.updateVehicle(vehicleId, vehicle);
         return ResponseEntity.ok(updated);
     }
 
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteVehicle(@PathVariable Long id) throws VehicleNotFoundException {
-        vehicleService.deleteVehicle(id);
+    @DeleteMapping("/{vehicleId}")
+    public ResponseEntity<Void> deleteVehicle(@PathVariable Long vehicleId) throws VehicleNotFoundException {
+        vehicleService.deleteVehicle(vehicleId);
         return ResponseEntity.noContent().build();
     }
-
+/*
     @GetMapping("/active")
     public ResponseEntity<List<Vehicle>> findActiveVehicles() {
         List<Vehicle> active = vehicleService.findActiveVehicles();
         return ResponseEntity.ok(active);
-    }
+    }*/
 
 }

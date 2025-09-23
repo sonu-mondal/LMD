@@ -20,7 +20,7 @@ import java.util.List;
 @Builder
 public class DriverDTO {
 
-    private Long id;
+    private Long driverId;
 
     @NotBlank
     private String name;

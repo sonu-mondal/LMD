@@ -1,5 +1,7 @@
 package com.lmd.project.Entity;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.lmd.project.Enums.DriverStatus;
 import com.lmd.project.Enums.TaskStatus;
 import jakarta.persistence.*;
@@ -17,7 +19,7 @@ public class Task {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long taskId;
 
     private String description;
 
@@ -26,10 +28,12 @@ public class Task {
 
     @ManyToOne
     @JoinColumn(name = "trip_id")
+    @JsonIgnore
     private Trip trip;
 
     @ManyToOne
     @JoinColumn(name = "driver_id")
+    @JsonBackReference
     private Driver driver;
 
 
